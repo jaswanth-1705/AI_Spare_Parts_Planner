@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>AI Spare Parts Planner</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <h2>AI Spare Parts Planner</h2>
+
+        <nav>
+          <a href="#dashboard">Dashboard</a>
+          <a href="#analytics">AI Analytics</a>
+          <a href="#inventory">Inventory</a>
+          <a href="#reorder">Reorder Recommendations</a>
+          <a href="#demand">Demand Prediction</a>
+          <a href="#machine-health">Machine Health</a>
+          <a href="#maintenance">Maintenance Planner</a>
+          <a href="#explanations">Maintenance Explanations</a>
+          <a href="#machine-parts">Machine Spare Parts</a>
+          <a href="#ai-assistant">AI Assistant</a>
+        </nav>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="main-content">
+        <!-- TOPBAR -->
+        <header class="topbar">
+          <div>
+            <h1>AI Spare Parts Planner</h1>
+            <p>Predictive Maintenance and Inventory Management</p>
+          </div>
+
+          <span class="system-status">System Online</span>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="section">
+          <h2>Dashboard Overview</h2>
+
+          <div class="cards">
+            <div class="card">
+              <h3>Total Spare Parts</h3>
+              <p id="totalParts">0</p>
+            </div>
+
+            <div class="card">
+              <h3>Total Machines</h3>
+              <p id="totalMachines">0</p>
+            </div>
+
+            <div class="card">
+              <h3>Low Stock Items</h3>
+              <p id="lowStock">0</p>
+            </div>
+
+            <div class="card">
+              <h3>Maintenance Records</h3>
+              <p id="maintenanceRecords">0</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ANALYTICS -->
+        <section id="analytics" class="section">
+          <h2>AI Analytics</h2>
+
+          <div class="chart-grid">
+            <div class="chart-card">
+              <h3>Predicted Spare Parts Demand</h3>
+              <canvas id="demandChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+              <h3>Machine Failure Risk</h3>
+              <canvas id="failureChart"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- INVENTORY -->
+        <section id="inventory" class="section">
+          <h2>Spare Parts Inventory</h2>
+
+          <div class="filter-container">
+            <input
+              type="text"
+              id="inventorySearch"
+              placeholder="Search spare parts..."
+            />
+
+            <select id="categoryFilter">
+              <option value="All">All Categories</option>
+              <option value="Mechanical">Mechanical</option>
+              <option value="Electrical">Electrical</option>
+              <option value="Consumable">Consumable</option>
+            </select>
+          </div>
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Part ID</th>
+                  <th>Part Name</th>
+                  <th>Category</th>
+                  <th>Available Stock</th>
+                  <th>Unit Price</th>
+                  <th>Monthly Usage</th>
+                  <th>Lead Time</th>
+                </tr>
+              </thead>
+
+              <tbody id="inventoryTable"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- REORDER RECOMMENDATIONS -->
+        <section id="reorder" class="section">
+          <h2>Reorder Recommendations</h2>
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Part Name</th>
+                  <th>Available Stock</th>
+                  <th>Reorder Point</th>
+                  <th>Target Stock</th>
+                  <th>Suggested Order</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+
+              <tbody id="reorderTable"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- DEMAND PREDICTION -->
+        <section id="demand" class="section">
+          <h2>Spare Parts Demand Prediction</h2>
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Part ID</th>
+                  <th>Predicted Demand</th>
+                </tr>
+              </thead>
+
+              <tbody id="demandTable"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- MACHINE HEALTH -->
+        <section id="machine-health" class="section">
+          <h2>Machine Health and Failure Risk</h2>
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Machine ID</th>
+                  <th>Machine Name</th>
+                  <th>Failure Risk</th>
+                  <th>Risk Level</th>
+                </tr>
+              </thead>
+
+              <tbody id="machineTable"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- MAINTENANCE PLANNER -->
+        <section id="maintenance" class="section">
+          <h2>Maintenance Priority Planner</h2>
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Machine ID</th>
+                  <th>Machine Name</th>
+                  <th>Priority Score</th>
+                  <th>Priority Level</th>
+                </tr>
+              </thead>
+
+              <tbody id="priorityTable"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- MAINTENANCE EXPLANATIONS -->
+        <section id="explanations" class="section">
+          <h2>Maintenance Explanations</h2>
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Machine</th>
+                  <th>Failure Risk</th>
+                  <th>Urgency</th>
+                  <th>Recommendation</th>
+                  <th>Explanation</th>
+                </tr>
+              </thead>
+
+              <tbody id="explanationTable"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- MACHINE SPARE PARTS -->
+        <section id="machine-parts" class="section">
+          <h2>Machine-wise Spare Parts Analysis</h2>
+
+          <p class="section-description">
+            View spare parts associated with each machine, current stock,
+            failure risk, and reorder requirements.
+          </p>
+
+          <div class="filter-container">
+            <input
+              type="text"
+              id="machineSearch"
+              placeholder="Search machine..."
+            />
+
+            <select id="riskFilter">
+              <option value="All">All Risk Levels</option>
+              <option value="High">High Risk</option>
+              <option value="Medium">Medium Risk</option>
+              <option value="Low">Low Risk</option>
+            </select>
+          </div>
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Machine</th>
+                  <th>Failure Risk</th>
+                  <th>Risk Level</th>
+                  <th>Spare Part</th>
+                  <th>Available Stock</th>
+                  <th>Monthly Usage</th>
+                  <th>Reorder Point</th>
+                  <th>Suggested Order</th>
+                  <th>Stock Status</th>
+                </tr>
+              </thead>
+
+              <tbody id="machineSparePartsTable"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- AI ASSISTANT -->
+        <section id="ai-assistant" class="section">
+          <h2>AI Spare Parts Assistant</h2>
+
+          <p class="section-description">
+            Ask questions about inventory, spare parts, machines, maintenance
+            and production.
+          </p>
+
+          <div class="chat-container">
+            <!-- CHAT HEADER -->
+            <div class="chat-header">
+              <div>
+                <h3>Spare Parts Assistant</h3>
+                <span>Mock Assistant | Dataset Connected</span>
+              </div>
+
+              <span class="chat-status">Online</span>
+            </div>
+
+            <!-- CHAT MESSAGES -->
+            <div id="chatMessages" class="chat-messages" aria-live="polite">
+              <div class="chat-message assistant-message">
+                <div class="message-label">Assistant</div>
+
+                <div class="message-content">
+                  Hello! Welcome to AI Spare Parts Planner. Ask me about low
+                  stock, inventory, machines or maintenance.
+                </div>
+              </div>
+            </div>
+
+            <!-- CHAT INPUT -->
+            <form id="chatForm" class="chat-form">
+              <input
+                type="text"
+                id="chatInput"
+                placeholder="Ask something about spare parts..."
+                maxlength="1000"
+                autocomplete="off"
+                required
+              />
+
+              <button type="submit" id="chatSendButton">Send</button>
+            </form>
+
+            <p id="chatStatus" class="chat-status-text">
+              Connected to project datasets.
+            </p>
+          </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+          <p>AI Spare Parts Planner | Predictive Maintenance System</p>
+        </footer>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

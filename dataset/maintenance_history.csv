@@ -1,0 +1,10 @@
+
+maintenance_id,machine_id,maintenance_type,days_since_maintenance,downtime_hours,parts_replaced
+MT101,M101,Repair,45,8,Bearing
+MT102,M102,Routine,20,2,Filter
+MT103,M103,Repair,60,12,Motor
+MT104,M104,Routine,30,3,Belt
+MT105,M105,Routine,15,1,Filter
+MT106,M106,Repair,55,10,Gear
+MT107,M107,Routine,25,2,Belt
+MT108,M108,Repair,70,14,Pump

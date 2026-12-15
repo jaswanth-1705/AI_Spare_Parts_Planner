@@ -1,0 +1,10 @@
+
+machine_id,machine_name,operating_hours,temperature,vibration,failures_last_year,criticality
+M101,Cutting Machine,500,85,8.5,4,High
+M102,Drilling Machine,200,55,2.1,1,Medium
+M103,Welding Machine,700,95,9.2,5,High
+M104,Grinding Machine,350,65,4.5,2,Medium
+M105,Packaging Machine,150,45,1.5,0,Low
+M106,CNC Machine,600,88,8.0,4,High
+M107,Conveyor Machine,300,60,3.0,1,Medium
+M108,Hydraulic Press,550,90,8.8,5,High

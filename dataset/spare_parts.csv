@@ -1,0 +1,12 @@
+
+part_id,part_name,category,available_stock,unit_price,monthly_usage,lead_time_days
+P101,Bearing,Mechanical,10,500,25,7
+P102,Motor,Electrical,15,4500,5,14
+P103,Filter,Consumable,8,300,20,5
+P104,Belt,Mechanical,30,250,10,4
+P105,Pump,Mechanical,5,3500,8,12
+P106,Sensor,Electrical,12,1200,6,10
+P107,Valve,Mechanical,20,800,12,8
+P108,Switch,Electrical,25,400,7,6
+P109,Gear,Mechanical,7,1500,15,9
+P110,Oil,Consumable,40,200,30,3
