@@ -192,3 +192,25 @@ GitHub: https://github.com/jaswanth-1705
 ## License
 
 This project is currently available as a learning and development project. A formal license can be added if the project is distributed publicly.
+## Dashboard Screenshots
+
+### Dashboard Overview
+![Dashboard](screenshots/dashboard.png)
+
+### AI Analytics
+![Analytics](screenshots/analytics.png)
+
+### Inventory Management
+![Inventory](screenshots/inventory.png)
+
+### Reorder Recommendations
+![Reorder](screenshots/reorder.png)
+
+### Machine Health
+![Machine Health](screenshots/machine-health.png)
+
+### Maintenance Priority Planner
+![Maintenance](screenshots/maintenance.png)
+
+### AI Assistant
+![AI Assistant](screenshots/ai-assistant.png)
